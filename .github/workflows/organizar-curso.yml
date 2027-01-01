@@ -1,0 +1,27 @@
+name: Organizar curso preditiva
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  organizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar na estrutura do pacote
+        run: |
+          set -eux
+          cp curso-mecanica-preditiva/carlos-links/index.html index.html
+          rm -rf curso-preditiva
+          cp -a curso-mecanica-preditiva/carlos-links/curso-preditiva curso-preditiva
+          cp -n curso-mecanica-preditiva/curso-preditiva/amostra-publica/README.md curso-preditiva/README.md || true
+          rm -rf curso-mecanica-preditiva
+          mkdir -p curso-mecanica-preditiva
+          printf '%s\n' '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../curso-preditiva/"><title>Curso de Mecanica Preditiva</title></head><body><a href="../curso-preditiva/">Curso de Mecanica Preditiva</a></body></html>' > curso-mecanica-preditiva/index.html
+          rm -f .github/workflows/organizar-curso.yml
+          ls -la curso-preditiva
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publicar curso preditiva em curso-preditiva e atualizar pagina inicial"
+          git push
