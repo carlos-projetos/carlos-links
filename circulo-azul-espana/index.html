@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es-ES">
+<html lang="es-ES" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Círculo Azul — Sofía en la escuela (versión España)</title>
 <meta name="description" content="Juego educativo de inclusión escolar sobre diabetes tipo 1 (DM1). Versión España, adaptación autorizada por Carlos Eduardo Azevedo Rodrigues.">
@@ -124,26 +125,54 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
 #subtitulos.leyendo{animation:pulso .8s infinite alternate}
 .herramientas{grid-template-columns:1fr 1fr}
 @media (prefers-reduced-motion:reduce){.sofia-svg,.brazo-saluda,.nubes,.estrella,#btn-escuchar.hablando{animation:none}}
+
+/* ===== CORRECCIONES EQUIPO 2027-01-02 ===== */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.barra-superior{position:static;flex:none;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left))}
+.barra-superior button{white-space:nowrap;font-size:.98rem;padding:12px 6px}
+main{flex:1 1 auto;overflow-y:auto;width:100%;padding-top:12px;padding-bottom:24px;scroll-padding-top:12px}
+#subtitulos{position:static;flex:none;width:min(430px,calc(100% - 28px));margin:8px auto calc(8px + env(safe-area-inset-bottom));max-height:24dvh;font-size:calc(var(--fuente)*1.02)}
+h1{font-size:calc(var(--fuente)*1.55)}
+button.principal{background:linear-gradient(180deg,#0077b6,#0b5fa5);font-size:calc(var(--fuente)*1.2)}
+.opcion{font-size:calc(var(--fuente)*1.03)}
+#btn-escuchar.hablando{background:#0f766e}
+#btn-musica.sonando{background:#15803d}
+button:focus-visible,a:focus-visible,#subtitulos:focus-visible{outline:3px solid #073d6b;box-shadow:0 0 0 6px #f7b731}
+h2[tabindex]:focus{outline:3px solid #073d6b;outline-offset:2px}
+body.compacto .escena{height:118px}
+body.compacto .sofia-svg{width:92px}
+body.compacto .mapa,body.compacto .nubes{display:none}
+body.compacto header.banda{padding:8px 12px 10px}
+.herramientas{grid-template-columns:1fr 1fr 1fr}
+body.contraste{background:#ffffff}
+body.contraste .tarjeta,body.contraste .opcion,body.contraste .companero{background:#ffffff;color:#000;border-color:#000}
+body.contraste header.banda{background:#00284d}
+body.contraste button.principal{background:#003d73}
+body.contraste .barra-superior{background:#00284d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.calma *,body.calma *::before,body.calma *::after{animation:none!important;transition:none!important}
+@media (max-width:360px){.herramientas{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="barra-superior" role="group" aria-label="Voz">
- <div class="fila"><button type="button" id="btn-escuchar">🔊 Escuchar</button>
- <button type="button" id="btn-detener" disabled>⏹ Parar</button>
- <button type="button" id="btn-musica" aria-pressed="false">🎵 Música</button></div></div>
+ <div class="fila"><button type="button" id="btn-escuchar" aria-label="Escuchar el texto">🔊 Escuchar</button>
+ <button type="button" id="btn-detener" disabled aria-label="Detener la lectura">⏹ Detener</button>
+ <button type="button" id="btn-musica" aria-pressed="false" aria-label="Música de Sofía">🎵 Música</button></div></div>
 <main id="app">
   <header class="banda">
     <div class="nubes" aria-hidden="true">☁️ ☁️ ☁️</div>
     <div class="escena" aria-hidden="true">
       <span class="estrella e1">⭐</span><span class="estrella e2">💙</span><span class="estrella e3">✨</span>
-      <svg class="sofia-svg" id="sofia-hero" viewBox="0 0 160 190" role="img" aria-label="Sofía, la misma Sofia Doce del juego brasileño, sonriendo con sensor discreto en el brazo y bolsita de cuidados" data-stage="criança"><g transform="translate(80 190) scale(1 1) translate(-80 -190)">
+      <svg class="sofia-svg" id="sofia-hero" viewBox="0 0 160 190" aria-hidden="true" data-stage="infancia"><g transform="translate(80 190) scale(1 1) translate(-80 -190)">
 <ellipse cx="80" cy="181" rx="42" ry="7" fill="#0369a1" opacity=".18"/>
 <path d="M38 58c-8 34 2 62 14 76 4 5 12 3 12-4l-3-58zM122 58c8 34-2 62-14 76-4 5-12 3-12-4l3-58z" fill="#2b2118"/>
 <g class="legL"><path d="M68 138l-5 34" stroke="#ffd9b3" stroke-width="13" stroke-linecap="round"/><path d="M63 160l-1 12" stroke="#fff" stroke-width="13" stroke-linecap="round"/><ellipse cx="58" cy="176" rx="13" ry="7" fill="#db2777"/><path d="M46 174h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
 <g class="legR"><path d="M92 138l6 34" stroke="#ffd9b3" stroke-width="13" stroke-linecap="round"/><path d="M97 160l1 12" stroke="#fff" stroke-width="13" stroke-linecap="round"/><ellipse cx="103" cy="176" rx="13" ry="7" fill="#2563eb"/><path d="M91 174h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
-<path d="M52 126h56l8 22c1 5-3 8-8 8H52c-5 0-9-3-8-8z" fill="#1d4ed8"/>
-<g class="armL"><path d="M54 96C40 104 32 116 30 128" stroke="#ffd9b3" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="30" cy="130" r="7" fill="#ffd9b3"/><path d="M58 88l-14 12 10 10 12-12z" fill="#2563eb"/></g>
-<g class="armR brazo-saluda"><path d="M106 96c14 6 22 16 25 28" stroke="#ffd9b3" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="132" cy="126" r="7" fill="#ffd9b3"/><path d="M102 88l14 10-8 12-14-10z" fill="#2563eb"/><g transform="rotate(-18 116 104)"><ellipse cx="116" cy="104" rx="8" ry="11" fill="#fff" stroke="#38bdf8" stroke-width="3"/><circle cx="116" cy="104" r="3.5" fill="#bae6fd"/></g></g>
+<path id="sofia-falda" d="M52 126h56l8 22c1 5-3 8-8 8H52c-5 0-9-3-8-8z" fill="#1d4ed8"/>
+<g class="armL"><path d="M54 96C40 104 32 116 30 128" stroke="#ffd9b3" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="30" cy="130" r="7" fill="#ffd9b3"/><path id="sofia-manga-1" d="M58 88l-14 12 10 10 12-12z" fill="#2563eb"/></g>
+<g class="armR brazo-saluda"><path d="M106 96c14 6 22 16 25 28" stroke="#ffd9b3" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="132" cy="126" r="7" fill="#ffd9b3"/><path id="sofia-manga-2" d="M102 88l14 10-8 12-14-10z" fill="#2563eb"/><g transform="rotate(-18 116 104)"><ellipse cx="116" cy="104" rx="8" ry="11" fill="#fff" stroke="#38bdf8" stroke-width="3"/><circle cx="116" cy="104" r="3.5" fill="#bae6fd"/></g></g>
 <path d="M52 84c0-8 12-13 28-13s28 5 28 13l5 46c1 7-5 11-12 11H59c-7 0-13-4-12-11z" fill="#2563eb" id="sofia-ropa"/>
 <path d="M64 72h32l-16 14z" fill="#fff"/>
 <circle cx="80" cy="108" r="15" fill="#fff"/><circle cx="80" cy="108" r="12" fill="none" stroke="#0284c7" stroke-width="4"/><path d="M80 115c-7-5-10-8-10-12 0-3 2-5 5-5 2 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 4-3 7-10 12z" fill="#db2777"/>
@@ -188,20 +217,21 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
     <div class="tarjeta">
       <h2>Elige tu compañero o compañera</h2>
       <p>Si quieres, elige quién te acompaña en las fases. Solo aparecerá después de tu elección.</p>
-      <div class="eleccion" role="group" aria-label="Elegir compañero">
+      <div class="eleccion" role="group" aria-label="Elegir compañero o compañera">
         <button type="button" data-companero="Luna" data-cara="🦉" aria-pressed="false">🦉<br>Luna</button>
         <button type="button" data-companero="Leo" data-cara="🦊" aria-pressed="false">🦊<br>Leo</button>
-        <button type="button" data-companero="" data-cara="" aria-pressed="true">Sin<br>compañero</button>
+        <button type="button" data-companero="" data-cara="" aria-pressed="true">Sin<br>compañía</button>
       </div>
     </div>
 
     <div class="tarjeta">
       <h2>¿Por dónde empiezas?</h2>
       <div class="opciones">
+        <button type="button" class="principal oculto" id="btn-continuar">▶ Continuar donde lo dejaste</button>
         <button type="button" class="principal" id="btn-ruta-principal">▶ ¡JUGAR! Ruta principal · 12 fases<br><small>Clase, recreo, educación física y excursión</small></button>
         <button type="button" class="secundario" id="btn-ruta-adulta">Ruta adulta · 6 fases<br><small>Profesorado, enfermera escolar y dirección</small></button>
         <button type="button" class="secundario" id="btn-como-jugar">Cómo jugar y accesibilidad</button>
-        <button type="button" class="secundario" id="btn-tienda">🛒 Tiendita de Sofía · <span id="monedas-inicio">0</span> monedas</button>
+        <button type="button" class="secundario" id="btn-tienda">🛒 Tiendita de Sofía · <span id="monedas-inicio">40</span> monedas</button>
       </div>
     </div>
   </section>
@@ -211,9 +241,9 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
   <section id="pantalla-tienda" class="oculto" aria-labelledby="titulo-tienda">
     <div class="tarjeta">
       <h2 id="titulo-tienda">🛒 Tiendita de Sofía</h2>
-      <p>Ganas <strong>monedas del juego</strong> al acertar: 10 a la primera y 5 si lo intentas otra vez.
-      Compra y monta a Sofía y a tu compañero. <strong>Sin dinero real, sin compras de verdad.</strong></p>
-      <p style="font-size:1.25rem;font-weight:900">🪙 <span id="monedas-tienda">0</span> monedas</p>
+      <p>Ganas <strong>monedas del juego</strong> al acertar: 10 si aciertas al primer intento y 5 si aciertas en un intento posterior. Puedes volver a jugar para ganar más.
+      Compra artículos y ponlos a Sofía y a tu compañero o compañera. <strong>Sin dinero real, sin compras de verdad.</strong></p>
+      <p style="font-size:1.25rem;font-weight:900">🪙 <span id="monedas-tienda">40</span> monedas</p>
       <div id="articulos-tienda" class="opciones"></div>
       <p id="aviso-tienda" aria-live="polite"></p>
       <div class="opciones"><button type="button" class="principal" data-volver-inicio>🏠 Volver al inicio</button></div>
@@ -232,18 +262,18 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
       <h2>Accesibilidad</h2>
       <p>El texto completo aparece siempre en los subtítulos de la parte inferior.
       Con el botón <strong>Escuchar</strong> puedes oír el texto en español de España
-      (la voz depende de tu dispositivo). También puedes agrandar la letra y activar
+      (la voz depende de tu dispositivo). También puedes aumentar el tamaño de la letra y activar
       el contraste alto. Todo se puede usar con teclado y con lector de pantalla.</p>
       <div class="libras">
-        <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="Avatar de Libras inmóvil">
+        <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="Avatar de lengua de signos (LSE) inmóvil">
           <circle cx="38" cy="38" r="35" fill="#e3f1fb" stroke="#0b5fa5" stroke-width="3"/>
           <circle cx="38" cy="28" r="11" fill="#f2c79b"/>
           <path d="M18 62c3-12 11-17 20-17s17 5 20 17" fill="#0b5fa5"/>
           <circle cx="24" cy="44" r="5" fill="#f2c79b"/><circle cx="52" cy="44" r="5" fill="#f2c79b"/>
         </svg>
-        <p><strong>Avatar de Libras (inmóvil).</strong> Este avatar está parado y no
-        interpreta. La ventana de lengua de signos solo se activa con un
-        <strong>intérprete humano</strong> cualificado.</p>
+        <p><strong>Avatar de lengua de signos (LSE) (inmóvil).</strong> Este avatar no se mueve y no
+        interpreta. La ventana de lengua de signos solo se activa con una
+        <strong>intérprete o un intérprete humano</strong> cualificado.</p>
       </div>
       <div class="opciones">
         <button type="button" class="secundario" data-volver-inicio>← Volver al inicio</button>
@@ -265,7 +295,7 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
       <p id="situacion-fase"></p>
       <p><strong id="pregunta-fase"></strong></p>
       <div class="opciones" id="opciones-fase" role="group" aria-label="Respuestas"></div>
-      <div id="retro-fase" class="retro oculto" role="status"></div>
+      <div id="retro-fase" class="retro oculto" role="status" tabindex="-1"></div>
       <div id="sabias-fase" class="sabias oculto"></div>
       <div class="opciones">
         <button type="button" class="principal oculto" id="btn-siguiente">Siguiente fase →</button>
@@ -282,7 +312,7 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
       <p id="resumen-final"></p>
       <p>Sofía es brasileña y su historia nació en Brasil, pero la lucha por la
       inclusión es de todo el mundo. En España y en cualquier país, juntas y juntos
-      hacemos escuelas donde nadie queda fuera.</p>
+      hacemos centros donde nadie queda fuera.</p>
       <p><strong>Recuerda:</strong> acompañar, avisar a un adulto y seguir el plan
       individual. Nunca medicar ni decidir dosis por otra persona.</p>
       <div class="opciones">
@@ -296,23 +326,23 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
   <div class="herramientas" role="group" aria-label="Herramientas de accesibilidad">
     <button type="button" id="btn-letra" aria-pressed="false">A+ Letra grande</button>
     <button type="button" id="btn-contraste" aria-pressed="false">◐ Contraste alto</button>
+    <button type="button" id="btn-calma" aria-pressed="false">🌿 Calma: no</button>
   </div>
   <p id="aviso-voz" class="progreso-texto" role="status"></p>
 
-  <!-- SUBTÍTULOS: texto completo siempre visible -->
-  <div id="subtitulos" aria-live="polite">
-    <span class="rotulo">Subtítulos · texto completo</span>
-    <span id="subtitulos-texto"></span>
-  </div>
-
   <footer>
-    <p>Círculo Azul · Versión España (adaptación separada, en prueba).<br>
+    <p>Círculo Azul · Versión España (adaptación separada, en fase de prueba).<br>
     Autoría: Carlos Eduardo Azevedo Rodrigues. Historia de su hija Sofía, con Dayane Garcia Matos.<br>
     Juego educativo de inclusión. No sustituye el plan individual ni el consejo sanitario.</p>
   </footer>
   <pre id="autotest-results" class="oculto"></pre>
 <audio id="musica-sofia" loop preload="none"></audio>
 </main>
+<!-- SUBTÍTULOS: texto completo, fuera del área que se desplaza, sin tapar botones -->
+<div id="subtitulos" tabindex="0" role="region" aria-label="Subtítulos, texto completo">
+  <span class="rotulo">Subtítulos · texto completo</span>
+  <span id="subtitulos-texto"></span>
+</div>
 
 <script>
 "use strict";
@@ -323,11 +353,11 @@ button.principal{background:linear-gradient(180deg,#00a6fb,#0b5fa5);font-size:1.
    nunca medicar ni decidir dosis; siempre plan individual y adultos responsables. */
 const RUTA_PRINCIPAL = [
 {bloque:"En clase · Fase 1 de 12", titulo:"Un sensor en el brazo",
- situacion:"En clase, Sofía lleva un sensor en el brazo que ayuda a vigilar su glucosa. Un compañero lo ve y siente curiosidad.",
+ situacion:"En clase, Sofía lleva un sensor en el brazo que ayuda a seguir su glucosa. Un compañero lo ve y siente curiosidad.",
  pregunta:"¿Qué es lo mejor que puede hacer el compañero?",
  opciones:[
-   "Tocarle el sensor con cuidado para ver cómo funciona por dentro.",
-   "Preguntar con respeto y no tocar sin permiso.",
+   "Tocarle el sensor con cuidado para ver cómo funciona.",
+   "Preguntar con respeto, escuchar su respuesta y no tocar el sensor sin su permiso.",
    "Decirle que se lo quite durante la clase para no llamar la atención de nadie."],
  correcta:1,
  bien:"¡Muy bien! Preguntar con respeto y no tocar sin permiso cuida su cuerpo y su intimidad.",
@@ -337,8 +367,8 @@ const RUTA_PRINCIPAL = [
  situacion:"Durante la clase suena la alarma del sensor de Sofía. Ella levanta la mano con calma.",
  pregunta:"¿Qué debe pasar ahora?",
  opciones:[
-   "Seguir su plan individual y avisar a la persona responsable.",
-   "Acercarse toda la clase a mirar su pantalla y comentar en voz alta lo que pone.",
+   "Seguir su plan individual y avisar a la persona responsable que esté cerca.",
+   "Acercarse toda la clase a mirar su pantalla y comentar en voz alta lo que aparece en la pantalla.",
    "Apagar la alarma rápidamente y continuar la clase como si no pasara nada."],
  correcta:0,
  bien:"¡Exacto! Calma, plan individual y persona responsable. Sin curiosos alrededor.",
@@ -350,7 +380,7 @@ const RUTA_PRINCIPAL = [
  opciones:[
    "Apartarla de la mesa de la fiesta para que no coma tarta ni se tiente.",
    "Decidir por ella lo que puede comer en la fiesta, sin preguntarle nada.",
-   "Incluirla y seguir su plan con los adultos."],
+   "Incluirla en la celebración y seguir su plan individual con la ayuda de los adultos."],
  correcta:2,
  bien:"¡Eso es inclusión! Participa en la fiesta y su plan lo siguen ella y los adultos responsables.",
  mal:"Excluir o decidir por ella no es cuidar. Participa como las demás y su plan lo guían los adultos.",
@@ -359,41 +389,41 @@ const RUTA_PRINCIPAL = [
  situacion:"En un trabajo en grupo, Sofía dice que se encuentra mal y está muy cansada.",
  pregunta:"¿Qué hace su grupo?",
  opciones:[
-   "Dejarla sola descansando en un rincón y seguir con el trabajo del grupo.",
-   "Acompañarla y avisar enseguida a la profesora.",
+   "Dejarla sola descansando en un rincón y seguir con el trabajo.",
+   "Acompañarla, quedarse a su lado y avisar enseguida a la profesora.",
    "Darle comida y bebida por su cuenta, a ver si así se le pasa el malestar."],
  correcta:1,
  bien:"¡Muy bien! Acompañar y avisar a un adulto es la ayuda correcta. Nadie medica ni decide por ella.",
  mal:"No la dejes sola ni le des nada por tu cuenta. Acompáñala y avisa enseguida a un adulto.",
- sabias:"¿Sabías que...? Avisar pronto a un adulto es una de las ayudas más importantes en la escuela."},
+ sabias:"¿Sabías que...? El trabajo en grupo también es inclusión: cada persona aporta lo que puede."},
 {bloque:"Recreo y educación física · Fase 5 de 12", titulo:"Partido en el recreo",
  situacion:"En el recreo hay partido de fútbol y Sofía quiere jugar con sus amigas y amigos.",
  pregunta:"¿Qué hace el grupo?",
  opciones:[
-   "Incluirla y respetar las pausas de su plan.",
+   "Incluirla en el partido y respetar las pausas y los cuidados que marque su plan.",
    "Decirle que mire el partido desde el banco para que no se canse demasiado.",
    "Dejarla jugar solo si promete no parar en todo el partido, pase lo que pase."],
  correcta:0,
  bien:"¡Gol de inclusión! Juega como las demás, con las pausas que marque su plan.",
  mal:"Mirar desde fuera no es inclusión. Juega con el grupo y se respetan las pausas de su plan.",
- sabias:"¿Sabías que...? El deporte forma parte de una vida sana también para niños y niñas con DM1."},
+ sabias:"¿Sabías que...? El deporte forma parte de una vida saludable también para niños y niñas con DM1."},
 {bloque:"Recreo y educación física · Fase 6 de 12", titulo:"Antes de educación física",
  situacion:"La profesora de educación física prepara la sesión de hoy. Sofía está en su grupo.",
  pregunta:"¿Qué debe tener preparado la profesora?",
  opciones:[
    "Nada especial: tratarla igual que a los demás significa no preparar nada.",
-   "Una silla apartada en la banda para que descanse durante toda la clase.",
+   "Una silla apartada junto a la banda para que descanse durante toda la clase.",
    "El plan individual de Sofía, su kit accesible y saber a quién avisar."],
  correcta:2,
  bien:"¡Correcto! Preparar el plan y el kit permite que participe con seguridad.",
  mal:"Igualdad no es improvisar: plan individual conocido, kit accesible y persona de aviso clara.",
- sabias:"¿Sabías que...? Conocer el plan individual antes de la actividad evita improvisaciones."},
+ sabias:"¿Sabías que...? El deporte escolar es para todo el alumnado, también para quien vive con DM1."},
 {bloque:"Recreo y educación física · Fase 7 de 12", titulo:"Una burla en el patio",
  situacion:"Un alumno se burla del sensor de Sofía y otros se ríen. Sofía baja la cabeza.",
  pregunta:"¿Qué puede hacer una compañera que lo ve?",
  opciones:[
    "Reírse también con el grupo para no quedarse fuera de la broma del patio.",
-   "Defenderla y avisar a un adulto.",
+   "Defenderla con respeto, no reírse de la burla y avisar enseguida a un adulto del centro.",
    "Grabarlo con el móvil para enseñarlo después a las demás compañeras."],
  correcta:1,
  bien:"¡Valiente y amable! Defender, parar la burla y avisar a un adulto protege a Sofía.",
@@ -408,11 +438,11 @@ const RUTA_PRINCIPAL = [
    "Darle un zumo de la mochila y esperar a ver si se le pasa sin avisar a nadie."],
  correcta:0,
  bien:"¡Muy bien! Acompañar, parar y avisar. Los adultos siguen su plan individual.",
- mal:"Nunca sola ni con remedios por cuenta propia: acompañar y avisar enseguida a un adulto.",
+ mal:"Nunca la dejes sola ni le des nada por tu cuenta: acompáñala y avisa enseguida a un adulto.",
  sabias:"¿Sabías que...? Quedarse al lado de alguien que se encuentra mal ya es una gran ayuda."},
 {bloque:"Excursión y cierre · Fase 9 de 12", titulo:"Preparamos la excursión",
  situacion:"La clase va de excursión al museo. Sofía va con todo el grupo.",
- pregunta:"¿Qué prepara la escuela antes de salir?",
+ pregunta:"¿Qué prepara el centro antes de salir?",
  opciones:[
    "Nada especial: ya se verá sobre la marcha lo que haga falta en el museo.",
    "Que Sofía se quede en el centro con otra clase para evitar cualquier riesgo.",
@@ -420,31 +450,31 @@ const RUTA_PRINCIPAL = [
  correcta:2,
  bien:"¡Perfecto! Preparar kit, plan y responsable hace posible que Sofía participe.",
  mal:"Quedarse fuera o improvisar no vale: kit, plan, contactos y responsable informada.",
- sabias:"¿Sabías que...? Una buena preparación convierte una excursión en una experiencia para todas y todos."},
+ sabias:"¿Sabías que...? Las excursiones también enseñan: nadie debería quedarse fuera por su salud."},
 {bloque:"Excursión y cierre · Fase 10 de 12", titulo:"El autobús se retrasa",
- situacion:"De vuelta de la excursión, el autobús se retrasa y la hora de comer se mueve.",
+ situacion:"De vuelta de la excursión, el autobús se retrasa y también se retrasa la hora de comer.",
  pregunta:"¿Qué hace la persona responsable del grupo?",
  opciones:[
-   "Esperar sin decir nada a nadie hasta llegar de vuelta al centro escolar.",
-   "Avisar a la familia y seguir su plan individual.",
+   "Esperar sin decir nada a nadie hasta llegar de vuelta al centro.",
+   "Avisar a la familia y seguir su plan individual hasta llegar al centro.",
    "Decidir por su cuenta cambiar los cuidados de Sofía según le parezca mejor."],
  correcta:1,
  bien:"¡Exacto! Comunicación con la familia y plan individual, sin improvisar cuidados.",
  mal:"Improvisar o callar no ayuda: avisar a la familia y seguir el plan individual.",
- sabias:"¿Sabías que...? La comunicación entre escuela y familia es parte del cuidado diario."},
+ sabias:"¿Sabías que...? La comunicación entre el centro y la familia es parte del cuidado diario."},
 {bloque:"Excursión y cierre · Fase 11 de 12", titulo:"Una alumna nueva",
  situacion:"Llega una alumna nueva que también vive con diabetes tipo 1. No conoce a nadie.",
  pregunta:"¿Cómo la recibe la clase?",
  opciones:[
-   "Bienvenida y respeto por su intimidad.",
+   "Darle la bienvenida, incluirla en el grupo y respetar su intimidad.",
    "Preguntarle delante de toda la clase por su enfermedad y por sus aparatos.",
-   "Sentarla apartada del grupo hasta que se acostumbre al nuevo colegio."],
+   "Sentarla apartada del grupo hasta que se acostumbre al centro."],
  correcta:0,
  bien:"¡Qué buena bienvenida! Acoger sin exponer: su salud es suya y su plan lo conocen los adultos.",
  mal:"Exponer o apartar no acoge. Bienvenida, respeto e intimidad desde el primer día.",
- sabias:"¿Sabías que...? En todo el mundo hay niños y niñas con DM1 empezando en escuelas nuevas."},
+ sabias:"¿Sabías que...? En todo el mundo hay niñas y niños con DM1 que empiezan en un centro nuevo."},
 {bloque:"Excursión y cierre · Fase 12 de 12", titulo:"Nuestro círculo azul",
- situacion:"La clase prepara un cartel para el pasillo: «En nuestra escuela nadie queda fuera».",
+ situacion:"La clase prepara un cartel para el pasillo: «En nuestro centro nadie queda fuera».",
  pregunta:"¿Qué frase completa mejor el cartel?",
  opciones:[
    "«Cada uno se cuida solo y no molesta a los demás».",
@@ -452,7 +482,7 @@ const RUTA_PRINCIPAL = [
    "«Acompañamos, avisamos y incluimos: juntas y juntos somos un círculo»."],
  correcta:2,
  bien:"¡Círculo completado! Acompañar, avisar e incluir: así se lucha por la inclusión en todo el mundo.",
- mal:"El círculo se cierra acompañando, avisando e incluyendo. Nadie se cuida solo en una buena escuela.",
+ mal:"El círculo se cierra acompañando, avisando e incluyendo. Nadie se cuida solo en un buen centro.",
  sabias:"¿Sabías que...? La historia de Sofía nació en Brasil y hoy viaja a España: la inclusión no tiene fronteras."}
 ];
 
@@ -467,12 +497,12 @@ const RUTA_ADULTA = [
  correcta:2,
  bien:"Correcto: plan individual conocido desde el inicio, coordinado y con privacidad.",
  mal:"Ni exposición ni espera: plan individual con familia y equipo, protegiendo su intimidad.",
- sabias:"¿Sabías que...? El plan individual se acuerda entre familia, centro y equipo sanitario."},
+ sabias:"¿Sabías que...? El plan individual se acuerda entre la familia, el centro y el equipo sanitario."},
 {bloque:"Profesorado · Fase 2 de 6", titulo:"Día de examen",
  situacion:"Durante un examen, la alumna necesita atender una alarma de su sensor.",
  pregunta:"¿Cómo actúas como docente?",
  opciones:[
-   "Permitirle atender su cuidado y retomar el examen.",
+   "Darle tiempo para atender su cuidado y reanudar después el examen.",
    "Retirarle el examen por interrumpir la prueba y ponerle la nota mínima.",
    "Pedirle que ignore la alarma y siga escribiendo hasta terminar el examen."],
  correcta:0,
@@ -487,9 +517,9 @@ const RUTA_ADULTA = [
    "Coordinar familia, centro y equipo sanitario.",
    "Cambiar el plan individual por tu cuenta cuando lo veas necesario en el centro."],
  correcta:1,
- bien:"Correcto: coordinar según el plan individual, sin delegar decisiones clínicas en alumnado.",
- mal:"Ni delegar en alumnado ni cambiar el plan en solitario: coordinación según el plan acordado.",
- sabias:"¿Sabías que...? La enfermera escolar conecta salud y educación dentro del centro."},
+ bien:"Correcto: coordinar según el plan individual, sin delegar decisiones clínicas en el alumnado.",
+ mal:"Ni delegar en el alumnado ni cambiar el plan en solitario: coordinación según el plan acordado.",
+ sabias:"¿Sabías que...? La enfermera escolar conecta salud y educación y ayuda a reconocer cuándo hay que avisar y seguir el plan ante una posible hipoglucemia."},
 {bloque:"Enfermera escolar · Fase 4 de 6", titulo:"Formar al equipo",
  situacion:"Parte del personal del centro no sabe cómo actuar ante una alarma o un malestar.",
  pregunta:"¿Qué impulsas como enfermera escolar?",
@@ -500,28 +530,28 @@ const RUTA_ADULTA = [
  correcta:2,
  bien:"Correcto: personal formado y protocolo ensayado protegen también en tu ausencia.",
  mal:"Concentrar el conocimiento es un riesgo: formación práctica y protocolo claro para el equipo.",
- sabias:"¿Sabías que...? Ensayar el protocolo antes de necesitarlo reduce el pánico y los errores."},
+ sabias:"¿Sabías que...? No todos los centros tienen enfermera escolar: por eso todo el equipo debe conocer el plan."},
 {bloque:"Dirección y equipo · Fase 5 de 6", titulo:"Protocolo del centro",
  situacion:"La dirección revisa cómo el centro atiende al alumnado con DM1.",
  pregunta:"¿Qué debe garantizar la dirección?",
  opciones:[
-   "Responsables claros, sustituciones cubiertas y excursiones planificadas con el plan individual.",
+   "Personas responsables identificadas, sustituciones cubiertas y excursiones planificadas con el plan individual.",
    "Que cada docente improvise según su criterio personal en cada situación.",
    "Evitar que el alumnado con DM1 participe en excursiones fuera del centro."],
  correcta:0,
  bien:"Correcto: responsables, sustituciones y excursiones inclusivas planificadas.",
- mal:"Improvisar o excluir de excursiones no es gestión: protocolo, responsables y planificación inclusiva.",
- sabias:"¿Sabías que...? La inclusión se organiza: no depende de la buena voluntad de una sola persona."},
+ mal:"Improvisar o excluir de las excursiones no es una buena gestión: protocolo, personas responsables y planificación inclusiva.",
+ sabias:"¿Sabías que...? Cada comunidad autónoma organiza la atención escolar a la DM1 a su manera."},
 {bloque:"Dirección y equipo · Fase 6 de 6", titulo:"Privacidad y familia",
- situacion:"El equipo quiere compartir información sobre la alumna para «que todos estén enterados».",
+ situacion:"El equipo quiere compartir información sobre la alumna para que «todo el mundo esté enterado».",
  pregunta:"¿Cuál es el criterio correcto?",
  opciones:[
-   "Contarlo en la sala de profesores con todo detalle para que todo el mundo lo sepa.",
+   "Contarlo en la sala del profesorado con todo detalle para que todo el mundo lo sepa.",
    "Compartir solo lo necesario, acordado con la familia.",
    "Publicarlo en la web del centro como ejemplo público de inclusión escolar."],
  correcta:1,
  bien:"Correcto: datos de salud con necesidad, confidencialidad y acuerdo con la familia.",
- mal:"La salud de una menor no se difunde: solo lo necesario, a quien lo necesita, con la familia.",
+ mal:"La salud de una menor no se difunde: solo la información necesaria, a quien la necesita y de acuerdo con la familia.",
  sabias:"¿Sabías que...? Proteger la intimidad también es inclusión."}
 ];
 
@@ -529,22 +559,35 @@ const RUTA_ADULTA = [
 const $ = id => document.getElementById(id);
 let ruta = [], nombreRuta = "", indice = 0, aciertosPrimerIntento = 0, intentosFase = 0;
 let companero = "", caraCompanero = "";
+let calma = false;
+const estadoGuardado = (()=>{ try{ return JSON.parse(localStorage.getItem("circuloAzulEspanaEstado")||"{}"); }catch(e){ return {}; } })();
+function guardarEstado(extra){
+  try{ localStorage.setItem("circuloAzulEspanaEstado", JSON.stringify(Object.assign({}, estadoGuardado, extra||{}))); }catch(e){}
+}
 let textoActual = "";
 
 function mostrar(id){
   ["pantalla-inicio","pantalla-ayuda","pantalla-fase","pantalla-final","pantalla-tienda"]
     .forEach(p => $(p).classList.toggle("oculto", p !== id));
-  window.scrollTo({top:0, behavior:"auto"});
+  document.body.classList.toggle("compacto", id !== "pantalla-inicio");
+  const m = $("app"); if(m) m.scrollTop = 0;
 }
 function subtitular(texto){
   textoActual = texto;
   $("subtitulos-texto").textContent = texto;
 }
 function textoInicio(){
-  return "Círculo Azul. Sofía en la escuela, versión España. " +
-   "Sofía es una niña brasileña, hija de Carlos Eduardo y de Dayane. Vive con diabetes tipo 1. " +
-   "La diabetes tipo 1 existe en todo el mundo y la lucha por la inclusión es de todas y todos. " +
-   "Elige tu compañero o compañera si quieres, y empieza la ruta principal de 12 fases o la ruta adulta de 6 fases.";
+  return "Círculo Azul. Sofía en la escuela, versión España. La historia de Sofía. " +
+   "Sofía es una niña brasileña, hija de Carlos Eduardo y de Dayane. Vive con diabetes tipo 1 (DM1): " +
+   "su cuerpo necesita insulina y cuidados todos los días, también en la escuela. " +
+   "La DM1 existe en todo el mundo. En España, en Brasil y en cualquier país, las niñas y los niños con DM1 " +
+   "tienen derecho a aprender, jugar y participar como los demás. " +
+   "En este juego vas a ayudar a que la escuela de Sofía sea un lugar de inclusión: nadie queda fuera, " +
+   "nadie decide por ella y los adultos siguen siempre su plan individual de cuidados. " +
+   "Regla de oro: aquí no se aprende a poner insulina ni a decidir dosis. Eso lo hacen la familia y el equipo sanitario. " +
+   "Aquí aprendemos a acompañar, avisar y incluir. " +
+   "Elige tu compañero o compañera si quieres: solo aparecerá después de tu elección. " +
+   "Empieza la ruta principal de 12 fases, la ruta adulta de 6 fases, cómo jugar y accesibilidad, o la tiendita de Sofía.";
 }
 
 /* ============ VOZ es-ES (solo al pulsar Escuchar; nunca automática) ============ */
@@ -556,6 +599,7 @@ function vozEspanola(){
 }
 let audioCtx=null;
 function sonido(ok){
+  if(calma) return;
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==="suspended") audioCtx.resume();
@@ -566,6 +610,7 @@ function sonido(ok){
   }catch(e){}
 }
 function confeti(){
+  if(calma || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   const c=document.createElement("div");c.className="confeti";c.setAttribute("aria-hidden","true");
   const colores=["#ffb703","#00a6fb","#2ec4b6","#ef476f","#ffffff"];
   for(let i=0;i<42;i++){const x=document.createElement("i");x.style.left=Math.random()*100+"%";
@@ -578,35 +623,37 @@ function estadoVoz(hablando){ vozHablando=hablando; aplicarVolumenMusica();
   $("btn-detener").disabled=!hablando;
   $("subtitulos").classList.toggle("leyendo",hablando);
 }
+let vozToken = 0;
 function escuchar(){
-  const aviso=$("aviso-voz"); sonido(true);
+  const aviso=$("aviso-voz"); const miToken = ++vozToken;
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-    aviso.textContent="Este aparato no ofrece voz. Lee los subtítulos: tienen el texto completo.";
-    $("subtitulos").scrollIntoView({behavior:"smooth",block:"nearest"}); return;
+    aviso.textContent="Este dispositivo no ofrece voz. Lee los subtítulos: tienen el texto completo.";
+    $("subtitulos").focus({preventScroll:true}); return;
   }
   const synth=window.speechSynthesis;
-  if(synth.speaking||synth.pending){synth.cancel();estadoVoz(false);aviso.textContent="Voz detenida.";return;}
-  const hablar=()=>{
+  if(synth.speaking||synth.pending){synth.cancel();estadoVoz(false);aviso.textContent="Lectura detenida.";return;}
+  const hablar=()=>{ if(miToken !== vozToken) return;
     const u=new SpeechSynthesisUtterance(textoActual);
     u.lang="es-ES";u.rate=.92;u.pitch=1.05;u.volume=1;
     const v=vozEspanola(); if(v)u.voice=v;
     let arranco=false;
     u.onstart=()=>{arranco=true;estadoVoz(true);
-      aviso.textContent=v?"Leyendo en español: "+v.name+".":"Leyendo con la voz del aparato en español de España.";};
+      aviso.textContent=v?"Leyendo en español: "+v.name+".":"Leyendo con la voz del dispositivo en español de España.";};
     u.onend=u.onerror=()=>{estadoVoz(false);
-      if(!arranco)aviso.textContent="La voz no arrancó en este aparato. Prueba otra vez o lee los subtítulos completos.";};
+      if(!arranco)aviso.textContent="La voz no se inició en este dispositivo. Inténtalo de nuevo o lee los subtítulos completos.";};
     estadoVoz(true); synth.resume(); synth.speak(u);
     setTimeout(()=>{if(!arranco&&!synth.speaking){estadoVoz(false);
-      aviso.textContent="La voz no arrancó en este aparato. Toca Escuchar otra vez o lee los subtítulos completos.";}},1800);
+      aviso.textContent="La voz no se inició en este dispositivo. Pulsa «Escuchar» otra vez o lee los subtítulos completos.";}},1800);
   };
   if(synth.getVoices().length===0){
-    aviso.textContent="Cargando la voz en español…";
+    aviso.textContent="Cargando una voz en español…"; estadoVoz(true);
     let hecho=false; const listo=()=>{if(!hecho){hecho=true;hablar();}};
     synth.addEventListener("voiceschanged",listo,{once:true}); setTimeout(listo,700);
   } else hablar();
 }
 $("btn-escuchar").addEventListener("click",escuchar);
 $("btn-detener").addEventListener("click",()=>{
+  vozToken++;
   if("speechSynthesis" in window)window.speechSynthesis.cancel(); estadoVoz(false);
 });
 if("speechSynthesis" in window){
@@ -624,27 +671,37 @@ $("btn-musica").addEventListener("click", async () => {
   const a=$("musica-sofia"), b=$("btn-musica");
   if(!a.src) a.src=MUSICA_SOFIA;
   if(a.paused){ aplicarVolumenMusica();
-    try{ await a.play(); musicaSonando=true; b.textContent="🎵 Música: sí"; b.classList.add("sonando"); b.setAttribute("aria-pressed","true"); }
-    catch(e){ $("aviso-voz").textContent="Toca Música otra vez para escuchar la música de Sofía."; }
+    try{ await a.play(); musicaSonando=true; b.textContent="🎵 Música ✓"; b.classList.add("sonando"); b.setAttribute("aria-pressed","true"); }
+    catch(e){ $("aviso-voz").textContent="Pulsa «Música» otra vez para escuchar la música de Sofía."; }
   } else { a.pause(); musicaSonando=false; b.textContent="🎵 Música"; b.classList.remove("sonando"); b.setAttribute("aria-pressed","false"); }
 });
 
 /* ============ TIENDITA: monedas, comprar y montar (sin dinero real) ============ */
+function pintarVestido(color, falda){
+  ["sofia-ropa","sofia-manga-1","sofia-manga-2"].forEach(id=>{const e=$(id); if(e)e.setAttribute("fill",color);});
+  const f=$("sofia-falda"); if(f)f.setAttribute("fill",falda);
+}
 const ARTICULOS=[
- {id:"lazo-rosa",nombre:"🎀 Lazo rosa",precio:20,aplicar(){pintarLazo("#f9a8d4","#ec4899","#fff");}},
- {id:"lazo-estrella",nombre:"⭐ Lazo estrella dorado",precio:35,aplicar(){pintarLazo("#fcd34d","#f59e0b","#db2777");}},
- {id:"vestido-rosa",nombre:"👗 Vestido rosa",precio:40,aplicar(){const r=$("sofia-ropa"); if(r)r.setAttribute("fill","#ec4899");}},
- {id:"vestido-morado",nombre:"💜 Vestido morado",precio:40,aplicar(){const r=$("sofia-ropa"); if(r)r.setAttribute("fill","#9333ea");}},
- {id:"bolsa-corazon",nombre:"💗 Bolsita corazón",precio:30,aplicar(){const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#ec4899");}},
- {id:"bolsa-verde",nombre:"🎒 Mochila verde",precio:30,aplicar(){const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#22c55e");}},
- {id:"amigo-gafas",nombre:"🕶️ Gafas para tu compañero",precio:25,aplicar(){accesorioCompanero="🕶️";}},
- {id:"amigo-gorra",nombre:"🧢 Gorra para tu compañero",precio:25,aplicar(){accesorioCompanero="🧢";}},
+ {id:"lazo-rosa",slot:"lazo",nombre:"🎀 Lazo rosa",precio:20,aplicar(){pintarLazo("#f9a8d4","#ec4899","#fff");}},
+ {id:"lazo-estrella",slot:"lazo",nombre:"⭐ Lazo dorado",precio:25,aplicar(){pintarLazo("#fcd34d","#f59e0b","#db2777");}},
+ {id:"vestido-rosa",slot:"vestido",nombre:"👗 Vestido rosa",precio:35,aplicar(){pintarVestido("#ec4899","#be185d");}},
+ {id:"vestido-morado",slot:"vestido",nombre:"💜 Vestido morado",precio:35,aplicar(){pintarVestido("#9333ea","#6b21a8");}},
+ {id:"bolsa-corazon",slot:"bolsa",nombre:"💗 Bolsita corazón rosa",precio:30,aplicar(){const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#ec4899");}},
+ {id:"bolsa-verde",slot:"bolsa",nombre:"🎒 Bolsita verde",precio:30,aplicar(){const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#22c55e");}},
+ {id:"amigo-gafas",slot:"amigo",nombre:"🕶️ Gafas para tu compañero o compañera",precio:25,aplicar(){accesorioCompanero="🕶️";}},
+ {id:"amigo-gorra",slot:"amigo",nombre:"🧢 Gorra para tu compañero o compañera",precio:20,aplicar(){accesorioCompanero="🧢";}},
 ];
 let accesorioCompanero="";
 function pintarLazo(a,b,c){const x=$("sofia-lazo-1"),y=$("sofia-lazo-2"),z=$("sofia-lazo-centro");
  if(x)x.setAttribute("fill",a); if(y)y.setAttribute("fill",b); if(z)z.setAttribute("fill",c);}
 let tienda={monedas:40,comprados:[],equipados:[]};
-try{ const g=JSON.parse(localStorage.getItem("circuloAzulEspanaTienda")||"null"); if(g&&typeof g.monedas==="number") tienda=g; }catch(e){}
+try{ const g=JSON.parse(localStorage.getItem("circuloAzulEspanaTienda")||"null");
+  if(g && typeof g.monedas==="number" && Array.isArray(g.comprados) && Array.isArray(g.equipados)){
+    const ids = ARTICULOS.map(a=>a.id);
+    tienda = { monedas: Math.max(0, Math.floor(g.monedas)),
+               comprados: g.comprados.filter(id=>ids.includes(id)),
+               equipados: g.equipados.filter(id=>ids.includes(id)) };
+  } }catch(e){}
 function guardarTienda(){ try{localStorage.setItem("circuloAzulEspanaTienda",JSON.stringify(tienda));}catch(e){} }
 function pintarMonedas(){ ["monedas-inicio","monedas-tienda"].forEach(id=>{const e=$(id); if(e)e.textContent=tienda.monedas;}); }
 function aplicarEquipados(){ tienda.equipados.forEach(id=>{const a=ARTICULOS.find(x=>x.id===id); if(a)a.aplicar();}); }
@@ -652,37 +709,75 @@ function pintarTienda(){
   pintarMonedas();
   $("articulos-tienda").innerHTML=ARTICULOS.map(a=>{
     const comprado=tienda.comprados.includes(a.id), puesto=tienda.equipados.includes(a.id);
-    const etiqueta=puesto?"✅ Puesto · quitar":comprado?"Poner":("Comprar · 🪙 "+a.precio);
+    const etiqueta=puesto?"✅ En uso · quitar":comprado?"Usar":("Comprar · 🪙 "+a.precio);
     return `<button type="button" class="opcion" data-articulo="${a.id}">${a.nombre}<br><small>${etiqueta}</small></button>`;
   }).join("");
   document.querySelectorAll("[data-articulo]").forEach(b=>b.addEventListener("click",()=>comprarOPoner(b.dataset.articulo)));
 }
+function aspectoOriginal(){
+  pintarLazo("#38bdf8","#0284c7","#db2777");
+  pintarVestido("#2563eb","#1d4ed8");
+  const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#0ea5e9");
+  accesorioCompanero="";
+}
 function comprarOPoner(id){
   const a=ARTICULOS.find(x=>x.id===id); if(!a)return;
-  if(tienda.equipados.includes(id)){ tienda.equipados=tienda.equipados.filter(x=>x!==id);
-    // volver al aspecto original de Sofia Doce
-    pintarLazo("#38bdf8","#0284c7","#db2777"); const r=$("sofia-ropa"); if(r)r.setAttribute("fill","#2563eb");
-    const b=$("sofia-bolsa"); if(b)b.setAttribute("fill","#0ea5e9"); accesorioCompanero="";
-    aplicarEquipados(); $("aviso-tienda").textContent=a.nombre+" guardado. Sofía vuelve a su aspecto de siempre.";
-  } else if(tienda.comprados.includes(id)){ tienda.equipados.push(id); a.aplicar();
-    $("aviso-tienda").textContent="¡Puesto! "+a.nombre+" ya se ve en Sofía o en tu compañero.";
-  } else if(tienda.monedas>=a.precio){ tienda.monedas-=a.precio; tienda.comprados.push(id); tienda.equipados.push(id); a.aplicar(); sonido(true); confeti();
-    $("aviso-tienda").textContent="¡Comprado y puesto! "+a.nombre+". Te quedan "+tienda.monedas+" monedas.";
-  } else { sonido(false); $("aviso-tienda").textContent="Te faltan monedas: cuesta "+a.precio+" y tienes "+tienda.monedas+". Acierta fases para ganar más."; }
+  const aviso=$("aviso-tienda");
+  if(a.slot==="amigo" && !companero && !tienda.equipados.includes(id)){
+    aviso.textContent="Elige primero un compañero o una compañera en el inicio para usar "+a.nombre+".";
+    subtitular(aviso.textContent); sonido(false); return;
+  }
+  if(tienda.equipados.includes(id)){
+    tienda.equipados=tienda.equipados.filter(x=>x!==id);
+    aspectoOriginal(); aplicarEquipados();
+    aviso.textContent="Artículo guardado: "+a.nombre+".";
+  } else if(tienda.comprados.includes(id)){
+    tienda.equipados=tienda.equipados.filter(x=>{const o=ARTICULOS.find(y=>y.id===x); return !o || o.slot!==a.slot;});
+    tienda.equipados.push(id); aspectoOriginal(); aplicarEquipados();
+    aviso.textContent="¡Hecho! "+a.nombre+" ya está en uso.";
+  } else if(tienda.monedas>=a.precio){
+    tienda.monedas-=a.precio; tienda.comprados.push(id);
+    tienda.equipados=tienda.equipados.filter(x=>{const o=ARTICULOS.find(y=>y.id===x); return !o || o.slot!==a.slot;});
+    tienda.equipados.push(id); aspectoOriginal(); aplicarEquipados(); sonido(true); confeti();
+    aviso.textContent="¡Compra hecha y artículo en uso! "+a.nombre+". Te quedan "+tienda.monedas+" monedas.";
+  } else {
+    sonido(false);
+    aviso.textContent="Te faltan monedas: cuesta "+a.precio+" y tienes "+tienda.monedas+". Acierta fases para ganar más.";
+  }
   guardarTienda(); pintarTienda();
+  subtitular(aviso.textContent+" Saldo: "+tienda.monedas+" monedas.");
+  const btn=document.querySelector('[data-articulo="'+id+'"]'); if(btn) btn.focus({preventScroll:true});
 }
 $("btn-tienda").addEventListener("click",()=>{ mostrar("pantalla-tienda"); pintarTienda();
-  subtitular("Tiendita de Sofía. Tienes "+tienda.monedas+" monedas del juego. Compra y monta a Sofía y a tu compañero, sin dinero real."); });
+  subtitular("Tiendita de Sofía. Tienes "+tienda.monedas+" monedas del juego. Ganas 10 monedas si aciertas al primer intento y 5 si aciertas en un intento posterior; puedes volver a jugar para ganar más. " +
+   "Compra artículos y ponlos a Sofía y a tu compañero o compañera, sin dinero real, sin compras de verdad. Artículos: " +
+   ARTICULOS.map(a=>a.nombre+" cuesta "+a.precio+" monedas").join(". ") + "."); });
 
 /* ============ ACCESIBILIDAD ============ */
-$("btn-letra").addEventListener("click", e => {
-  const on = document.body.classList.toggle("letra-grande");
-  e.currentTarget.setAttribute("aria-pressed", String(on));
+function aplicarAccesibilidad(){
+  document.body.classList.toggle("letra-grande", !!estadoGuardado.letra);
+  document.body.classList.toggle("contraste", !!estadoGuardado.contraste);
+  calma = !!estadoGuardado.calma;
+  document.body.classList.toggle("calma", calma);
+  $("btn-letra").setAttribute("aria-pressed", String(!!estadoGuardado.letra));
+  $("btn-contraste").setAttribute("aria-pressed", String(!!estadoGuardado.contraste));
+  $("btn-calma").setAttribute("aria-pressed", String(calma));
+  $("btn-calma").textContent = calma ? "🌿 Calma: sí" : "🌿 Calma: no";
+}
+$("btn-letra").addEventListener("click", () => {
+  estadoGuardado.letra = !estadoGuardado.letra; guardarEstado(); aplicarAccesibilidad();
+  subtitular(estadoGuardado.letra ? "Letra grande activada." : "Letra grande desactivada.");
 });
-$("btn-contraste").addEventListener("click", e => {
-  const on = document.body.classList.toggle("contraste");
-  e.currentTarget.setAttribute("aria-pressed", String(on));
+$("btn-contraste").addEventListener("click", () => {
+  estadoGuardado.contraste = !estadoGuardado.contraste; guardarEstado(); aplicarAccesibilidad();
+  subtitular(estadoGuardado.contraste ? "Contraste alto activado." : "Contraste alto desactivado.");
 });
+$("btn-calma").addEventListener("click", () => {
+  estadoGuardado.calma = !estadoGuardado.calma; guardarEstado(); aplicarAccesibilidad();
+  subtitular(calma ? "Modo calma activado: sin confeti, sin vibración, sin sonidos de efecto y sin animaciones."
+                   : "Modo calma desactivado.");
+});
+aplicarAccesibilidad();
 
 /* ============ COMPAÑERO (solo aparece tras elegir) ============ */
 document.querySelectorAll("[data-companero]").forEach(btn => {
@@ -691,20 +786,33 @@ document.querySelectorAll("[data-companero]").forEach(btn => {
       .forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
     companero = btn.dataset.companero;
     caraCompanero = btn.dataset.cara;
+    estadoGuardado.companero = companero; estadoGuardado.cara = caraCompanero; guardarEstado();
     subtitular(companero
-      ? companero + " te acompañará en las fases. " + textoInicio()
-      : "Sin compañero. " + textoInicio());
+      ? companero + " te acompañará en las fases."
+      : "Sin compañía en las fases.");
   });
 });
 
 /* ============ FLUJO ============ */
-function iniciarRuta(fases, nombre){
-  ruta = fases; nombreRuta = nombre; indice = 0; aciertosPrimerIntento = 0;
+function iniciarRuta(fases, nombre, desde){
+  ruta = fases; nombreRuta = nombre; indice = desde || 0; aciertosPrimerIntento = 0;
   mostrarFase();
 }
+function refrescarContinuar(){
+  const b = $("btn-continuar");
+  if(estadoGuardado.ruta && estadoGuardado.indice > 0){
+    b.classList.remove("oculto");
+    b.textContent = "▶ Continuar · " + estadoGuardado.ruta + " · Fase " + (estadoGuardado.indice + 1);
+  } else b.classList.add("oculto");
+}
+$("btn-continuar").addEventListener("click", () => {
+  if(estadoGuardado.ruta === "Ruta adulta") iniciarRuta(RUTA_ADULTA, "Ruta adulta", estadoGuardado.indice);
+  else iniciarRuta(RUTA_PRINCIPAL, "Ruta principal", estadoGuardado.indice);
+});
 function mostrarFase(){
   const f = ruta[indice];
   intentosFase = 0;
+  estadoGuardado.ruta = nombreRuta; estadoGuardado.indice = indice; guardarEstado(); refrescarContinuar();
   mostrar("pantalla-fase");
   $("etiqueta-fase").textContent = nombreRuta + " · " + f.bloque;
   $("barra-progreso").style.width = Math.round((indice / ruta.length) * 100) + "%";
@@ -733,7 +841,8 @@ function mostrarFase(){
     b.addEventListener("click", () => responder(i, b));
     cont.appendChild(b);
   });
-  subtitular(f.bloque + ". " + f.titulo + ". " + f.situacion + " " + f.pregunta +
+  subtitular((companero ? companero + " dice: «Lee con calma y elige la respuesta que incluye». " : "") +
+    nombreRuta + ". " + f.bloque + ". " + f.titulo + ". " + f.situacion + " " + f.pregunta +
     " Opciones: " + f.opciones.map((o,i)=> (i+1) + ") " + o).join(" "));
   $("titulo-fase").focus({preventScroll:true});
 }
@@ -750,8 +859,9 @@ function responder(i, btn){
     sab.className = "sabias"; sab.textContent = f.sabias;
     $("barra-progreso").style.width = Math.round(((indice + 1) / ruta.length) * 100) + "%";
     $("btn-siguiente").classList.remove("oculto");
-    subtitular(f.bien + " " + f.sabias); sonido(true); confeti(); if(navigator.vibrate)navigator.vibrate(60);
-    $("btn-siguiente").focus({preventScroll:true});
+    subtitular(f.bien + " Has ganado " + ganadas + " monedas para la tiendita. " + f.sabias);
+    sonido(true); confeti(); if(!calma && navigator.vibrate)navigator.vibrate(60);
+    $("btn-siguiente").scrollIntoView({block:"center"}); $("btn-siguiente").focus({preventScroll:true});
   } else {
     intentosFase++;
     btn.classList.add("incorrecta");
@@ -759,6 +869,7 @@ function responder(i, btn){
     retro.className = "retro mal";
     retro.textContent = "💭 " + f.mal + " Inténtalo otra vez.";
     subtitular(f.mal + " Inténtalo otra vez."); sonido(false);
+    retro.scrollIntoView({block:"center"}); retro.focus({preventScroll:true});
   }
 }
 $("btn-siguiente").addEventListener("click", () => {
@@ -766,16 +877,18 @@ $("btn-siguiente").addEventListener("click", () => {
   if(indice < ruta.length) mostrarFase(); else mostrarFinal();
 });
 function mostrarFinal(){
+  estadoGuardado.ruta = ""; estadoGuardado.indice = 0; guardarEstado(); refrescarContinuar();
   mostrar("pantalla-final");
   const total = ruta.length;
   const estrellas = aciertosPrimerIntento >= total * 0.85 ? "★★★"
                   : aciertosPrimerIntento >= total * 0.55 ? "★★☆" : "★☆☆";
   $("estrellas-final").textContent = estrellas;
   const resumen = "Has completado la " + nombreRuta.toLowerCase() + " (" + total +
-    " fases). Aciertos a la primera: " + aciertosPrimerIntento + " de " + total + ".";
+    " fases). Aciertos al primer intento: " + aciertosPrimerIntento + " de " + total + ".";
   $("resumen-final").textContent = resumen;
   subtitular("¡Círculo completado! " + resumen +
     " Sofía es brasileña y su historia nació en Brasil, pero la lucha por la inclusión es de todo el mundo. " +
+    "En España y en cualquier país, juntas y juntos hacemos centros donde nadie queda fuera. " +
     "Recuerda: acompañar, avisar a un adulto y seguir el plan individual. Nunca medicar ni decidir dosis por otra persona.");
   $("titulo-final").focus({preventScroll:true});
 }
@@ -794,19 +907,28 @@ $("btn-como-jugar").addEventListener("click", () => {
   subtitular("Cómo jugar. Lee la situación, elige una respuesta y descubre si ayuda a la inclusión de Sofía. " +
    "La ruta principal tiene 12 fases: 4 en clase, 4 en el recreo y educación física, y 4 en la excursión y el cierre. " +
    "La ruta adulta tiene 6 fases para el profesorado, la enfermera escolar y la dirección. " +
-   "El texto completo aparece siempre en los subtítulos. Con el botón Escuchar puedes oír el texto en español de España. " +
-   "El avatar de Libras está inmóvil y no interpreta: la ventana de lengua de signos solo se activa con un intérprete humano cualificado.");
+   "El texto completo aparece siempre en los subtítulos de la parte inferior. Con el botón Escuchar puedes oír el texto en español de España; la voz depende de tu dispositivo. " +
+   "También puedes aumentar el tamaño de la letra, activar el contraste alto y el modo calma, sin confeti, vibración ni sonidos de efecto. Todo se puede usar con teclado y con lector de pantalla. " +
+   "El avatar de lengua de signos (LSE) no se mueve y no interpreta: la ventana de lengua de signos solo se activa con una intérprete o un intérprete humano cualificado.");
 });
 $("btn-repetir").addEventListener("click", () =>
   iniciarRuta(nombreRuta === "Ruta adulta" ? RUTA_ADULTA : RUTA_PRINCIPAL, nombreRuta));
 
-pintarMonedas(); aplicarEquipados();
+pintarMonedas(); aplicarEquipados(); refrescarContinuar();
+if(estadoGuardado.companero){
+  companero = estadoGuardado.companero; caraCompanero = estadoGuardado.cara || "";
+  document.querySelectorAll("[data-companero]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.companero === companero)));
+}
 subtitular(textoInicio());
 
 /* ============ AUTOPRUEBA (?autotest=1) ============
    Recorre el flujo entero: inicio, compañero, errar, acertar, avanzar,
    final y volver, en las dos rutas. No reproduce voz. */
 async function autotest(){
+  const copiaTienda = localStorage.getItem("circuloAzulEspanaTienda");
+  const copiaEstado = localStorage.getItem("circuloAzulEspanaEstado");
+  const tiendaCopia = JSON.parse(JSON.stringify(tienda));
   const res = {pasos:[], errores:[]};
   const ok = (nombre, cond) => { res.pasos.push((cond ? "OK " : "FALLO ") + nombre);
                                  if(!cond) res.errores.push(nombre); };
@@ -838,7 +960,7 @@ async function autotest(){
 
   document.querySelector('[data-companero="Luna"]').click(); await pausa();
   $("btn-como-jugar").click(); await pausa();
-  ok("ayuda visible con avatar Libras inmovil",
+  ok("ayuda visible con avatar lengua de signos inmovil",
      visible("pantalla-ayuda") && document.body.textContent.includes("intérprete humano"));
   document.querySelector("#pantalla-ayuda [data-volver-inicio]").click(); await pausa();
   ok("volver al inicio desde ayuda", visible("pantalla-inicio"));
@@ -878,20 +1000,33 @@ async function autotest(){
 
   /* Distribucion y longitud de respuestas correctas */
   const todas = [...RUTA_PRINCIPAL, ...RUTA_ADULTA];
-  const posiciones = [0,0,0]; let correctaMasLarga = 0;
+  const posiciones = [0,0,0]; let correctaMasLarga = 0, correctaMasCorta = 0;
   todas.forEach(f => { posiciones[f.correcta]++;
     const largos = f.opciones.map(o => o.length);
-    if(largos[f.correcta] === Math.max(...largos)) correctaMasLarga++; });
+    if(largos[f.correcta] === Math.max(...largos)) correctaMasLarga++;
+    if(largos[f.correcta] === Math.min(...largos)) correctaMasCorta++; });
   res.posicionesCorrecta = posiciones;
   res.correctaMasLarga = correctaMasLarga + "/" + todas.length;
+  res.correctaMasCorta = correctaMasCorta + "/" + todas.length;
   ok("correcta repartida entre posiciones", posiciones.every(p => p >= 3));
-  ok("correcta no siempre la mas larga", correctaMasLarga <= Math.ceil(todas.length * 0.6));
+  ok("correcta no siempre la mas larga", correctaMasLarga <= 7);
+  ok("correcta no siempre la mas corta", correctaMasCorta <= 7);
+  ok("subtitulos fuera del area desplazable", !$("app").contains($("subtitulos")));
+  ok("boton calma existe", !!$("btn-calma"));
+  ok("sin portugues visible", !/você|não|amiguinho|lojinha/i.test($("app").textContent + $("subtitulos").textContent));
   ok("principal 12 fases / adulta 6", RUTA_PRINCIPAL.length === 12 && RUTA_ADULTA.length === 6);
   const textoTodo = JSON.stringify(todas).toLowerCase();
   ok("sin cifras de glucosa ni dosis numericas",
      !/mg\/dl|mmol|unidades de insulina|\d+\s*ui\b/.test(textoTodo));
   ok("plan individual presente", textoTodo.includes("plan individual"));
 
+  /* Restaurar el guardado real del aparato: la autoprueba no gasta monedas */
+  tienda = tiendaCopia; pintarMonedas(); aspectoOriginal(); aplicarEquipados();
+  if(copiaTienda === null) localStorage.removeItem("circuloAzulEspanaTienda");
+  else localStorage.setItem("circuloAzulEspanaTienda", copiaTienda);
+  if(copiaEstado === null) localStorage.removeItem("circuloAzulEspanaEstado");
+  else localStorage.setItem("circuloAzulEspanaEstado", copiaEstado);
+  ok("autoprueba no altera el guardado", localStorage.getItem("circuloAzulEspanaTienda") === copiaTienda);
   res.total = res.pasos.length; res.fallos = res.errores.length;
   const pre = $("autotest-results");
   pre.classList.remove("oculto");

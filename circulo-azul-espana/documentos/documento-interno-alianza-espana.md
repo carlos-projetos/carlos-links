@@ -1,11 +1,11 @@
 # Círculo Azul — Versión España
-## Documento de alianza — versión abierta
+## Documento interno de alianza (sin enviar ni publicar)
 
 **Autoría:** Carlos Eduardo Azevedo Rodrigues, con Dayane Garcia Matos.
 Historia de su hija Sofía, niña brasileña que vive con diabetes tipo 1 (DM1).
 **Estado:** adaptación separada y testable, creada con autorización de Carlos.
 La versión brasileña oficial no se ha modificado.
-**Uso de este documento:** abierto, publicado con autorización expresa de Carlos.
+**Uso de este documento:** interno. Publicado abierto por decisión expresa de Carlos el 02/01/2027.
 
 ---
 
@@ -68,7 +68,7 @@ conjunto de 18 fases) y no son sistemáticamente las más largas (solo 2 de 18).
 - **Botón Escuchar** con síntesis de voz `speechSynthesis` en español de España
   (`es-ES`), solo cuando la persona lo pulsa: la voz nunca arranca sola.
   Botón Detener voz disponible.
-- **Avatar de Libras inmóvil**, identificado como parado: no interpreta.
+- **Avatar de lengua de signos (LSE) inmóvil**, identificado como parado: no interpreta.
   La ventana de lengua de signos solo se activa con **intérprete humano**
   cualificado. Para España deberá valorarse la lengua de signos española (LSE)
   con intérprete humano; el avatar no sustituye esa interpretación.
@@ -123,7 +123,7 @@ La decisión de aplicar cambios, publicar o presentar el juego es de Carlos.
 - Recorrido automatizado completo en navegador sin interfaz (Chromium, 420×900):
   inicio, elección de compañero, ayuda, errar sin avanzar, acertar, avanzar,
   final y volver al inicio, en las dos rutas (12 + 6 fases).
-- Resultado: **77 de 77 comprobaciones correctas**.
+- Resultado: **90 de 90 comprobaciones correctas** (tras la corrección en masa del 02/01/2027).
 - Comprobaciones de contenido: 12 fases principales y 6 adultas; respuestas
   correctas repartidas 6/6/6 entre posiciones; correcta más larga solo en 2 de 18;
   sin cifras de glucosa ni dosis; plan individual presente; voz no automática.
@@ -141,5 +141,5 @@ La decisión de aplicar cambios, publicar o presentar el juego es de Carlos.
 
 ---
 
-*Documento abierto de trabajo. Autoría: Carlos Eduardo Azevedo Rodrigues.
+*Documento interno de trabajo. Autoría: Carlos Eduardo Azevedo Rodrigues.
 No enviar ni publicar sin su decisión expresa.*

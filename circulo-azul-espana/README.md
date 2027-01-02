@@ -21,23 +21,27 @@ inclusión escolar es conjunta. Esta versión está en español de España.
 - Subtítulos con el texto completo siempre visibles.
 - Botón **Escuchar** con voz `es-ES` (`speechSynthesis`), solo al pulsarlo;
   la voz real depende del dispositivo. Botón Detener voz incluido.
-- Avatar de Libras inmóvil: no interpreta. Ventana de lengua de signos solo con
-  intérprete humano cualificado (en España, valorar LSE).
+- Avatar de lengua de signos (LSE) inmóvil: no interpreta. Ventana de lengua
+  de signos solo con una intérprete o un intérprete humano cualificado.
 - Letra grande, contraste alto, teclado y lector de pantalla.
 - Sin cifras de glucosa, sin dosis, sin medicar ni decidir dosis: siempre plan
   individual, acompañar y avisar a un adulto.
 - Sin legislación brasileña ni normativa española sin verificar.
 
-## Documentos abiertos
+## Documentos
 
-En `documentos/`, en Markdown abierto:
+En `documentos/`, en MD, DOCX y PDF:
 
-- `presentacion-profesor-universitario-linkedin.md` — presentación breve para
-  profesorado universitario .
-- `documento-interno-alianza-espana.md` — documento de alianza: autoría
+- `presentacion-profesor-universitario-linkedin.*` — presentación breve para
+  profesorado universitario (borrador LinkedIn).
+- `documento-interno-alianza-espana.*` — documento interno de alianza: autoría
   protegida de Carlos, fases, accesibilidad, límites y petición de prueba a
   Pedagogía/Enfermería.
 
+## Pruebas
+
+En `pruebas/`: informe de pruebas y banca interna, capturas 420×900 y salida de la
+autoprueba (90/90 comprobaciones correctas en 320, 360, 420 y 768 px).
 
 Autoría: Carlos Eduardo Azevedo Rodrigues, con Dayane Garcia Matos.
-Publicado abierto con autorización expresa de Carlos.
+Publicado abierto por decisión expresa de Carlos el 02/01/2027.

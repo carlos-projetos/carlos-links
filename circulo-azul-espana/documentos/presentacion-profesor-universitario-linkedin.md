@@ -1,6 +1,6 @@
 # Círculo Azul — Sofía en la escuela (versión España)
 
-**Presentación breve para profesorado universitario**
+**Presentación breve para profesorado universitario · Borrador para LinkedIn, sin enviar**
 
 Hola, profesor/a:
 
