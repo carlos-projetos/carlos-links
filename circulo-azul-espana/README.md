@@ -30,17 +30,14 @@ inclusión escolar es conjunta. Esta versión está en español de España.
 
 ## Documentos abiertos
 
-En `documentos/`, en MD, DOCX y PDF:
+En `documentos/`, en Markdown abierto:
 
-- `presentacion-profesor-universitario-linkedin.*` — presentación breve para
-  profesorado universitario (borrador LinkedIn).
-- `documento-interno-alianza-espana.*` — documento de alianza: autoría
+- `presentacion-profesor-universitario-linkedin.md` — presentación breve para
+  profesorado universitario .
+- `documento-interno-alianza-espana.md` — documento de alianza: autoría
   protegida de Carlos, fases, accesibilidad, límites y petición de prueba a
   Pedagogía/Enfermería.
 
-## Pruebas
-
-autoprueba (77/77 comprobaciones correctas).
 
 Autoría: Carlos Eduardo Azevedo Rodrigues, con Dayane Garcia Matos.
-No enviar ni publicar sin decisión expresa de Carlos.
+Publicado abierto con autorización expresa de Carlos.
